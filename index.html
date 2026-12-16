@@ -223,6 +223,20 @@ em{font-style:italic;color:var(--gold)}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:34px var(--pad);border-top:1px solid var(--line-soft);font-size:12px;color:var(--stone)}
 .footer .links{flex:0 1 auto;gap:28px;font-size:11px}
 
+
+/* Gallery */
+.gallery{padding-top:0}
+.mosaic{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:260px 260px;gap:18px}
+.mosaic figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#2a241c,#141210)}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform 1.2s var(--ease),filter .8s}
+.mosaic figure:hover img{transform:scale(1.06);filter:saturate(1)}
+.mosaic figcaption{position:absolute;left:18px;bottom:16px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ivory);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.mosaic figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,9,.6),transparent 45%);pointer-events:none}
+img.img-failed{visibility:hidden}
+@media (max-width:960px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}.mosaic figure:first-child{grid-column:1/-1;grid-row:auto}}
+@media (max-width:600px){.mosaic{grid-auto-rows:180px;gap:12px}}
+
 /* Reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -353,7 +367,7 @@ em{font-style:italic;color:var(--gold)}
     <div><span class="kicker">01 — The Menu</span><h2>Our premium <em>services</em></h2></div>
     <p>From timeless cuts to glamorous looks, every service is tailored to bring out the very best in you.</p>
   </div>
-  <div class="servicegrid" id="gallery">
+  <div class="servicegrid">
     <article class="service reveal"><img alt="Hair styling" loading="lazy" src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=700&q=80"><span class="num">01</span><div class="servicetxt"><strong>Hair Styling</strong><span>Cut, style &amp; transform</span></div></article>
     <article class="service reveal d1"><img alt="Braiding" loading="lazy" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=700&q=80"><span class="num">02</span><div class="servicetxt"><strong>Braiding</strong><span>Trendy &amp; protective styles</span></div></article>
     <article class="service reveal d2"><img alt="Makeup" loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&q=80"><span class="num">03</span><div class="servicetxt"><strong>Makeup</strong><span>For every occasion</span></div></article>
@@ -367,7 +381,7 @@ em{font-style:italic;color:var(--gold)}
 
 <section class="section experience" id="experience">
   <div class="arch reveal">
-    <img alt="Stylist working on a client's hair" loading="lazy" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=85">
+    <img alt="Relaxing facial treatment" loading="lazy" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=85">
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#circ">SILVYA SECRETS · EST. CRAFT · LUXURY CARE ·</textPath></text></svg>
       <img src="assets/silvya-emblem.svg" alt="">
@@ -385,9 +399,23 @@ em{font-style:italic;color:var(--gold)}
   </div>
 </section>
 
+<section class="section gallery" id="gallery">
+  <div class="section-head reveal">
+    <div><span class="kicker">03 — Gallery</span><h2>Inside the <em>studio</em></h2></div>
+    <p>A glimpse of the looks, grooming and atmosphere we create. Inspiration imagery shown for this preview.</p>
+  </div>
+  <div class="mosaic">
+    <figure class="reveal"><img alt="Elegant salon hairstyle" loading="lazy" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000&q=85"><figcaption>Signature styling</figcaption></figure>
+    <figure class="reveal d1"><img alt="Well-groomed gentleman" loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85"><figcaption>Sharp grooming</figcaption></figure>
+    <figure class="reveal d2"><img alt="Barber at work" loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=85"><figcaption>The barber's chair</figcaption></figure>
+    <figure class="reveal d1"><img alt="Stylist finishing a client's hair" loading="lazy" src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=800&q=85"><figcaption>Cut &amp; finish</figcaption></figure>
+    <figure class="reveal d2"><img alt="Salon interior" loading="lazy" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=85"><figcaption>Our space</figcaption></figure>
+  </div>
+</section>
+
 <section class="section" id="pricing">
   <div class="section-head reveal">
-    <div><span class="kicker">03 — Packages</span><h2>Curated <em>experiences</em></h2></div>
+    <div><span class="kicker">04 — Packages</span><h2>Curated <em>experiences</em></h2></div>
     <p>Thoughtfully bundled services for a complete refresh. Indicative KES prices — final salon rates to be confirmed.</p>
   </div>
   <div class="packages">
@@ -400,7 +428,7 @@ em{font-style:italic;color:var(--gold)}
 
 <section class="section voices">
   <div class="section-head reveal">
-    <div><span class="kicker">04 — Kind Words</span><h2>What our clients <em>say</em></h2></div>
+    <div><span class="kicker">05 — Kind Words</span><h2>What our clients <em>say</em></h2></div>
     <p>A space reserved for genuine customer feedback.</p>
   </div>
   <div class="quotes">
@@ -412,7 +440,7 @@ em{font-style:italic;color:var(--gold)}
 <section class="section visit" id="contact">
   <div class="visit-img reveal"><img alt="Modern premium salon interior" loading="lazy" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1100&q=85"></div>
   <div class="reveal d1">
-    <span class="kicker">05 — Visit Us</span>
+    <span class="kicker">06 — Visit Us</span>
     <h2>Your beauty &amp; grooming <em>destination</em></h2>
     <p class="intro">We look forward to welcoming you. Full location and contact details will be published soon.</p>
     <ul class="details">
@@ -441,6 +469,7 @@ em{font-style:italic;color:var(--gold)}
 </footer>
 
 <script>
+document.querySelectorAll("img").forEach(i=>{const f=()=>i.classList.add("img-failed");if(i.complete&&!i.naturalWidth&&i.src)f();else i.addEventListener("error",f)});
 const services={salon:["Hair Styling","Hair Braiding","Hair Treatment","Makeup","Manicure & Pedicure","Facial Treatment"],barber:["Haircut","Beard Grooming","Shaving","Haircut & Beard","Premium Grooming"]};
 const $=id=>document.getElementById(id);
 const service=$("service"),status=$("bookingStatus"),tabs=$("tabs");
